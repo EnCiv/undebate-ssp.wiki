@@ -11,7 +11,7 @@ import { SibGetTemplateId, SibDeleteSmtpTemplate, SibSendTransacEmail } from '..
 - returns a number which is the template id to be passed in subsequent api calls. 
 If a template by the name **repo-name**/fileNameRoot is found, that template id is returned.  
 
-A comparison of the HTML file is made with what is already there is made and error messages are logged, but the call is a success.  It may be that the template is later updated on the Sendinblue side by someone who is not a developer. This is fine. But the error messages will serve as a reminder that those updates should be brought back to the repo and checked in. 
+A comparison of the HTML file is made with what is already there and error messages are logged about differences, but the call is a success.  It may be that the template is later updated on the Sendinblue side by someone who is not a developer. This is fine. But the error messages will serve as a reminder that those updates should be brought back to the repo and checked in. 
 
 If a template is not found, then the html file by that name from /assets/email-templates is uploaded and the id is returned.
 
