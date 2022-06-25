@@ -2,11 +2,32 @@
 [note: this may not yet be consistent in the code, but we will refactor]
 - electionDoc - the mongodb document where webComponent.webComponent==="ElectionDoc"
 - electionObj - the webComponent of an electionDoc with other doc's "joined" in, as object of objects
-- object of object is of the form { "id1": {...}, "id2": {...} } where ids are either integers 0, 1, 2, ... or they are Mongo ObjectID's
-- Iota - a mongodb model for the `iotas` where every document has a basic schema including a parentId, webComponent, and component.
--- parentId 
+- object of object is of the form 
+```
+{ 
+    "id1": {...},
+    "id2": {...},
+    ...
+} 
+```
+where ids are either integers 0, 1, 2, ... or they are Mongo ObjectID's
+- Iota - a mongodb model for the `iotas` collection where every document has a basic schema including a 
+```
+{
+    _id: ObjectId,
+    subject: string,
+    description: string,
+    parentId, ObjectId.toString(),
+    webComponent, {webComponent: string, ...any},
+    component: {component: string, ...any},
+    bp_info: {...any},
+    userId: ObjectId.toString()
+}
+```
 
 
+
+***
 
 The definition for the electionObj that is used by other component to reference the content of an election setup.
 
@@ -86,23 +107,60 @@ const electionsData = {
                 },
             },
             moderator: {
-                name: "Bill Smith",
-                email: "billsmith@gmail.com",
-                message: "Please be a moderator",
-                invitations: [ // derived data, list may be empty or not present
-                    {    _id: string,
-                        sentDate: modInviteSentDate,
-                        responseDate: modInviteAcceptDate,
-                        status: "Accepted"
+                  "recorders": { // not part of ElectionDoc, auto generated, may be empty or not present
+                    "628d076dcf19df5aa438c07a": Object {
+                      "_id": "628d076dcf19df5aa438c07a",
+                      "bp_info": {
+                        "office": "Moderator",
+                      },
+                      "component": {
+                        "component": "undebateCreator",
+                      },
+                      "description": "Moderator Recorder for #4",
+                      "parentId": "628c73daf2014b3f4c5da4ee",
+                      "subject": "Moderator Recorder for #4",
+                      "userId": "628d0a2afacbb605f4d8e6ac",
+                      "path": "/some-moderator-specific-recorder-path",
                     },
-                ],
-                submissions: [ // derived data, list may be empty or not present
-                    {   _id: "",
-                        url "",
-                        date: "",
+                  },
+                  "submissions": {
+                    "628d2d25c945f836b8be0901": {
+                      "_id": "628d2d25c945f836b8be0901",
+                      "component": {
+                        "component": "MergeParticipants",
+                        "participant": {
+                          "listening": "https://res.cloudinary.com/hf6mryjpf/video/upload/v1566510649/5d5b73c01e3b194174cd9b92-0-seat2.webm",
+                          "name": "david",
+                          "speaking": [
+                            "https://res.cloudinary.com/hf6mryjpf/video/upload/v1566510654/5d5b73c01e3b194174cd9b92-1-speaking.webm",
+                            "https://res.cloudinary.com/hf6mryjpf/video/upload/v1566510659/5d5b73c01e3b194174cd9b92-2-speaking.webm",
+                            "https://res.cloudinary.com/hf6mryjpf/video/upload/v1566510665/5d5b73c01e3b194174cd9b92-3-speaking.webm",
+                          ],
+                        },
+                      },
+                      "description": "Moderator Recording for #4",
+                      "parentId": "628d0b225f7a7746488c0bff",
+                      "subject": "Moderator Recording for #4",
+                      "userId": "628d0a2afacbb605f4d8e6ac",
                     },
-                ],
-            },
+                  },
+                  "viewers": {
+                    "628d0b225f7a7746488c0bff": {
+                      "_id": "628d0b225f7a7746488c0bff",
+                      "bp_info": {
+                        "office": "Moderator",
+                      },
+                      "description": "Moderator Viewer for #4",
+                      "parentId": "628c73daf2014b3f4c5da4ee",
+                      "subject": "Moderator Viewer for #4",
+                      "userId": "628d0a2afacbb605f4d8e6ac",
+                      "webComponent": {
+                        "webComponent": "CandidateConversation",
+                      },
+                      "path": "/some-moderator-specific-viewer-path",
+                    },
+                  },
+                },
             candidates: {
                 "61e76bbefeaa4a25840d85d0":
                       {
