@@ -1,3 +1,13 @@
+## Terminology: 
+[note: this may not yet be consistent in the code, but we will refactor]
+- electionDoc - the mongodb document where webComponent.webComponent==="ElectionDoc"
+- electionObj - the webComponent of an electionDoc with other doc's "joined" in, as object of objects
+- object of object is of the form { "id1": {...}, "id2": {...} } where ids are either integers 0, 1, 2, ... or they are Mongo ObjectID's
+- Iota - a mongodb model for the `iotas` where every document has a basic schema including a parentId, webComponent, and component.
+-- parentId 
+
+
+
 The definition for the electionObj that is used by other component to reference the content of an election setup.
 
 ```
@@ -110,14 +120,43 @@ const electionsData = {
                                   parentId: "",
                               },
                           ],
-                          submissions: [  // derived data - list may be empty or not present
-                              {    _id: "",
-                                  url: "",
-                                  date: "",
-                                  parentId: "",
-                              },
-                          },
-                      },
+                          "recorders": { // derived data - list may be empty or not present
+                              "628d076dcf19df5aa438c07a": {
+                                  "_id": "628d076dcf19df5aa438c07a",
+                                  "bp_info": {
+                                       "office": "Moderator",
+                                  },
+                                  "component": Object {
+                                       "component": "undebateCreator",
+                                  },
+                                  "description": "Moderator Recorder for #4",
+                                  "parentId": "628c73daf2014b3f4c5da4ee",
+                                  "subject": "Moderator Recorder for #4",
+                                  "userId": "628d0a2afacbb605f4d8e6ac",
+                               },
+                           },
+                          submissions: {  // derived data - list may be empty or not present
+                              "628d2d25c945f836b8be0901": {
+                                  "_id": "628d2d25c945f836b8be0901",
+                                  "component": {
+                                       "component": "MergeParticipants",
+                                       "participant": {
+                                           "listening": "https://res.cloudinary.com/hf6mryjpf/video/upload/v1566510649/5d5b73c01e3b194174cd9b92-0-seat2.webm",
+                                       "name": "david",
+                                       "speaking": Array [
+                                            "https://res.cloudinary.com/hf6mryjpf/video/upload/v1566510654/5d5b73c01e3b194174cd9b92-1-speaking.webm",
+                                            "https://res.cloudinary.com/hf6mryjpf/video/upload/v1566510659/5d5b73c01e3b194174cd9b92-2-speaking.webm",
+                                            "https://res.cloudinary.com/hf6mryjpf/video/upload/v1566510665/5d5b73c01e3b194174cd9b92-3-speaking.webm",
+                                       ],
+                                   },
+                                },
+                                "description": "Moderator Recording for #4",
+                                "parentId": "628d0b225f7a7746488c0bff",
+                                "subject": "Moderator Recording for #4",
+                                "userId": "628d0a2afacbb605f4d8e6ac",
+                            },
+                        },
+                    }
                 "61e76bfc8a82733d08f0cf12":
                     {
                         uniqueId: "61e76bfc8a82733d08f0cf12",
