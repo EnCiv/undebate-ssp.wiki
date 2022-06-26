@@ -52,6 +52,38 @@ the object can have any other properties in it. Additional schema testing depend
 - webComponent has a property 'webComponent', which is string in ReactCase that is expected to correspond to the name of a file in app/web-components
 the object can have any other properties in it. Additional schema testing depends on the Component 
 
+- bp_info - is a catch all for "ballot" info, and should be avoided in the future. But for now, depending on the viewer or recorder doc, has propertied like:
+```
+bp_info: { // if doc is a viewer
+  office: name of office, like "President"
+  election_date: in the form 2020-11-04
+  election_list: list of all the viewer paths for each office in an election (for a viewer record)
+  next_election: the next election path in the list
+  prev_election: the previous election path in the list
+  election_source: organization hosting the election
+  // ballotpedia specific
+  bp_info_alphabetize: true if candidates should be sorted by last name
+  stage_id: unique id for the election/office/primary-genereal-runoff
+  race: {} do not use 
+}
+
+bp_info: { // if doc is a recorder
+  office: name of office, like "President"
+  election_date: in the form 2020-11-04
+  candidate_name: full, official name of candidate
+  first_name: - mostly only used with ballotpedia
+  last_name: last name (used when sorting by last name)
+  unique_id: mongo ObjectID.toString
+  candidate_emails: array of email addresses
+  party: Name of party
+  election_source: organization hosting the election
+  // following are specific to ballotpedia data and should not be used
+  candidate_stage_result_id: // the semi unique id when election data comes from ballotpedia
+  person_emails: secondary array of email address when data comes from ballotpedia
+  race: {} // don't use this
+}
+```
+
 ***
 
 The definition for the electionObj that is used by other component to reference the content of an election setup.
