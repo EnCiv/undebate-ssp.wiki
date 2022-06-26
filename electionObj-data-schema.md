@@ -4,13 +4,23 @@
 - electionObj - the webComponent of an electionDoc with other doc's "joined" in, as object of objects
 - object of object is of the form 
 ```
-{ 
+objectOfObjects: { 
     "id1": {...},
     "id2": {...},
     ...
 } 
 ```
 where ids are either integers 0, 1, 2, ... or they are Mongo ObjectID's
+Using this structure, rather than an array[], makes it easy to incrementally merge and delete items without confusion.  eg 
+```
+merge(objectOfObjects, {id0: {...}})
+```
+Will add a new entry to objectOfObjets.
+```
+merge(objectOfObjects, {id2: {...}})
+```
+will modify the existing entry.
+
 - Iota - a mongodb model for the `iotas` collection where every document has a basic schema including a 
 ```
 {
@@ -24,8 +34,11 @@ where ids are either integers 0, 1, 2, ... or they are Mongo ObjectID's
     userId: ObjectId.toString()
 }
 ```
+- component has a property 'component', which is expected to correspond to the name of a file in app/data-components. 
+the object can have any other properties in it. Additional schema testing depend on the value of component.component.
 
-
+- webComponent has a property 'webComponent', which is string in ReactCase that is expected to correspond to the name of a file in app/web-components
+the object can have any other properties in it. Additional schema testing depends on the Component 
 
 ***
 
