@@ -14,18 +14,24 @@ objectOfObjects: {
 where ids are either integers 0, 1, 2, ... or they are Mongo ObjectID().toString()'s.
 
 ```
-merge(objectOfObjects, {id0: {...}})
+setOrDelete(objectOfObjects, {id0: {...}})
 ```
 Will add a new entry to objectOfObjets.
 ```
-merge(objectOfObjects, {id2: {...}})
+setUnset(objectOfObjects, {id2: {...}})
 ```
 will modify the existing entry.
 ```
-merge(objectOfObjects: {id1: undefined})
+setUnset(objectOfObjects: {id1: undefined})
 ```
 will delete the item, id1.
 
+1 to find the latest item, use:
+```
+import getLatestIota from '../app/lib/get-election-status-methods
+
+const latestInvitationObj=getLatestIota(electionObj.moderator.invitations)
+```
 ## Iota 
 a mongodb model for the `iotas` collection where every document has a basic schema including a 
 ```
@@ -72,26 +78,7 @@ function Component(props){
 
 **Tentative/draft/work-in-progress***
 ```js
-const addDays = (date, days) => {
-    return new Date(date.getTime() + days * 86400000)
-}
-
-const initialDate = new Date(2021, 11, 7)
-const modInviteSentDate = addDays(initialDate, 2)
-const modInviteDeadline = addDays(modInviteSentDate, 2)
-const modInviteAcceptDate = addDays(modInviteDeadline, 2)
-const modReminder1 = addDays(modInviteAcceptDate, 2)
-const modReminder2 = addDays(modReminder1, 2)
-const modFinal = addDays(modReminder2, 2)
-const candInviteSent = addDays(modFinal, 2)
-const candInviteAccepted = addDays(candInviteSent, 2)
-const candReminder = addDays(candInviteAccepted, 2)
-const candFinal = addDays(candReminder, 2)
-const undebate = addDays(candFinal, 2)
-const election = addDays(undebate, 2)
-
-const electionsData = {
-    elections: [
+const   electionsObjs: [
         {
             _id: "mongoobjid",
             electionName: "U.S Presidential Election",
@@ -126,8 +113,39 @@ const electionsData = {
                 },
             },
             moderator: {
+                invitations: { // not part of ElectionDoc, auto generated, may be empty or not present
+                    62b7aef1642d482a345ece41: {
+                        "_id": "62b7aef1642d482a345ece41,
+                        "component": "ModeratorEmailSent",
+                        "messageId": Any<String>,
+                        "params": {
+                            "email": "admin@email.com",
+                            "moderator": {
+                                "email": "ddfridley@yahoo.com",
+                                "name": "bob",
+                                "recorder_url": "localhost:3011/moderator-recorder",
+                                "submissionDeadline": Any<String>,
+                             },
+                             "name": "admin name",
+                             "organizationLogo": "https://www.bringfido.com/assets/images/bfi-logo-new.jpg",
+                             "organizationName": "The Organization",
+                        },
+                        "sentDate": "2022-11-07T23:59:59.999Z",
+                        "tags": Array [
+                            "id:629950b73100ea171064d4b7",
+                            "role:moderator",
+                        ],
+                        "templateId": Any<Number>,
+                        "to": [
+                             {
+                                  "email": "ddfridley@yahoo.com",
+                                  "name": "bob",
+                              },
+                        ],
+                      }
+                   },
                   "recorders": { // not part of ElectionDoc, auto generated, may be empty or not present
-                    "628d076dcf19df5aa438c07a": Object {
+                    "628d076dcf19df5aa438c07a": {
                       "_id": "628d076dcf19df5aa438c07a",
                       "bp_info": {
                         "office": "Moderator",
@@ -142,7 +160,7 @@ const electionsData = {
                       "path": "/some-moderator-specific-recorder-path",
                     },
                   },
-                  "submissions": {
+                  "submissions": { // not part of ElectionDoc, auto generated, may be empty or not present
                     "628d2d25c945f836b8be0901": {
                       "_id": "628d2d25c945f836b8be0901",
                       "component": {
@@ -163,7 +181,7 @@ const electionsData = {
                       "userId": "628d0a2afacbb605f4d8e6ac",
                     },
                   },
-                  "viewers": {
+                  "viewers": { // not part of ElectionDoc, auto generated, may be empty or not present
                     "628d0b225f7a7746488c0bff": {
                       "_id": "628d0b225f7a7746488c0bff",
                       "bp_info": {
@@ -188,15 +206,9 @@ const electionsData = {
                           email: "sarahjones@mail.com",
                           office: "President of the U.S.",
                           region: "United States",
-                          invitations: [ // derived data - list may be empty or not present
-                              {
-                                  _id: ""
-                                  sentDate: candInviteSent,
-                                  responseDate: candInviteAccepted,
-                                  status: "Declined",
-                                  parentId: "",
-                              },
-                          ],
+                          invitations: { // not part of ElectionDoc, auto generated, may be empty or not present
+                               // see moderator.invitations above
+                          },
                           "recorders": { // derived data - list may be empty or not present
                               "628d076dcf19df5aa438c07a": {
                                   "_id": "628d076dcf19df5aa438c07a",
@@ -241,16 +253,14 @@ const electionsData = {
                         email: "mikejeff@mail.com",
                         office: "President of the U.S.",
                         region: "United States",
-                        invitations: [
+                        invitations: { // not part of ElectionDoc, auto generated, may be empty or not present
                             text: "Hi Mike, please send answers",
                             sentDate: candInviteSent,
                             responseDate: candInviteAccepted,
                             status: "Accepted",
-                        ],
-                        submission: [
-                            link: "",
-                            date: "",
-                        ],
+                        },
+                        submission: {// not part of ElectionDoc, auto generated, may be empty or not present
+                        },
                     },
              },
             timeline: {
@@ -301,6 +311,24 @@ const electionsData = {
         },
     ],
 }
+
+// these make it easier to create test electionObj's
+const addDays = (date, days) => {
+    return new Date(date.getTime() + days * 86400000)
+}
+const initialDate = new Date(2021, 11, 7)
+const modInviteSentDate = addDays(initialDate, 2)
+const modInviteDeadline = addDays(modInviteSentDate, 2)
+const modInviteAcceptDate = addDays(modInviteDeadline, 2)
+const modReminder1 = addDays(modInviteAcceptDate, 2)
+const modReminder2 = addDays(modReminder1, 2)
+const modFinal = addDays(modReminder2, 2)
+const candInviteSent = addDays(modFinal, 2)
+const candInviteAccepted = addDays(candInviteSent, 2)
+const candReminder = addDays(candInviteAccepted, 2)
+const candFinal = addDays(candReminder, 2)
+const undebate = addDays(candFinal, 2)
+const election = addDays(undebate, 2)
 
 ```
 ```js
