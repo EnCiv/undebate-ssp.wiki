@@ -2,7 +2,8 @@
 [note: this may not yet be consistent in the code, but we will refactor]
 - electionDoc - the mongodb document where webComponent.webComponent==="ElectionDoc"
 - electionObj - the webComponent of an electionDoc with other doc's "joined" in, as object of objects
-- object of object is of the form 
+### objectOfobject's 
+Using this structure, rather than an array[], makes it easy to incrementally merge and delete items without confusion.
 ```
 objectOfObjects: { 
     "id1": {...},
@@ -10,8 +11,8 @@ objectOfObjects: {
     ...
 } 
 ```
-where ids are either integers 0, 1, 2, ... or they are Mongo ObjectID's
-Using this structure, rather than an array[], makes it easy to incrementally merge and delete items without confusion.  eg 
+where ids are either integers 0, 1, 2, ... or they are Mongo ObjectID().toString()'s.
+
 ```
 merge(objectOfObjects, {id0: {...}})
 ```
@@ -20,8 +21,13 @@ Will add a new entry to objectOfObjets.
 merge(objectOfObjects, {id2: {...}})
 ```
 will modify the existing entry.
+```
+merge(objectOfObjects: {id1: undefined})
+```
+will delete the item, id1.
 
-- Iota - a mongodb model for the `iotas` collection where every document has a basic schema including a 
+## Iota 
+a mongodb model for the `iotas` collection where every document has a basic schema including a 
 ```
 {
     _id: ObjectId,
