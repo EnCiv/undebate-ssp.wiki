@@ -295,6 +295,9 @@ const   electionsObjs: [
                         },
                     },
              },
+            offices: {
+               president: { viewer: {...}},
+            },
             timeline: {
                 moderatorDeadlineReminderEmails: {
                     0: {
