@@ -65,7 +65,7 @@ if test \"$NPM_PROJECT\" = \"\" || test \"$NPM_PROJECT\" == \"undebate-ssp\" ; t
 }; fi
 ```
 ## Why
-When the undebate repo is being built within the undebate-ssp project, undebate's main.js does not need to be generated.  Webpack consumes a lot of memory when it runs and can lead to out of memory errors. So, instead just don't build it if it's not necessary.
+The [undebate](github.com/EnCiv/undebate) repo is a dependency and being built when loaded into undebate-ssp project, undebate's main.js does not need to be generated.  Webpack consumes a lot of memory when it runs and can lead to out of memory errors. So, instead just don't build it if it's not necessary.
 
 # Beware of **bcrypt**
 bcrypt is a package that wants to compile and install C code on node in order to provide optimal password encryption. Sometimes new versions of node don't work with bcrypt. 
