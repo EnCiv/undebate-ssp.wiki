@@ -70,7 +70,7 @@ When the undebate repo is being built within the undebate-ssp project, undebate'
 # Beware of **bcrypt**
 bcrypt is a package that wants to compile and install C code on node in order to provide optimal password encryption. Sometimes new versions of node don't work with bcrypt. 
 ## Why
-Some of the builds that failed were on node@v16.15.1 and then things that were working were on node@16.16.0 just a few days apart
+Some of the builds that failed were on node@v16.15.1 and then things that were working were on node@16.16.0 just a few days apart. But when I set the node engine back to 16.15.1 after all of the other changed described here, the build succeeded. 
 
 # Set engines in package.json
 ```
@@ -80,7 +80,7 @@ Some of the builds that failed were on node@v16.15.1 and then things that were w
     }
 ```
 ## Why
-The node and npm you run locally won't change very often - unless you change it.  But the node and npm that get used on heroku will change depending on what's the latest available, and what Heroku stack you are using (eg heroku-22) 
+The node and npm you run locally won't change very often - unless you change it.  But the node and npm that get used on heroku will change depending on what's the latest available, and what Heroku stack you are using (eg heroku-22). Also see why for bcrypt. 
 
 # Set USE_NPM_INSTALL=true on Heroku
 Heroku has started using `npm ci` instead of npm install when you push your repo.  Npm ci will erase your node_modules directory and start anew every time you push a commit.  This will take longer, and if you are running into problems with your build taking to long, then if you use npm install you can do it incrementally.  The first push may fail, but if you push it again, then it may work.
