@@ -98,5 +98,18 @@ module.exports = {
     ...
 ```
 
-In the production build for webpack, use this devtool to reduce out of memory errors.  
+In the production build for webpack, use this devtool to reduce out of memory errors.
+## Why
+To prevent out of memory errors
+
+# Use peerDependencies
+Because undebate-ssp depends on undebate, which depends on civil-server and civil-client I put them on in peerDependencies
+```
+    "peerDependencies": {
+        "civil-client": "github:EnCiv/civil-client#heroku-oom",
+        "civil-server": "github:EnCiv/civil-server#heroku-oom",
+        "undebate": "github:EnCiv/undebate#heroku-oom"
+    }
+```
+If undebate-ssp depends on one version of civil-server, while undebate depends on a different one, then civil-server may get fetched and built twice.  This is especially a concern since these things are changing frequently.  So they are in peerDependencies in all repos in order to minimize extra fetches and builds.
 
